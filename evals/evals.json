@@ -1,0 +1,41 @@
+{
+  "skill_name": "future-sight",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I run a 12-person SaaS company with no dedicated IT person. What should we build that won't exist in two years?",
+      "expected_output": "Full mode: 3-5 ideas, six fields each, trends with links and dates, rejected list, a pick. Cybersecurity domain. Ideas must survive a category check, not just a product-name check.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My cousin farms about 2 hectares in Karnataka. What could he use or build that's actually useful?",
+      "expected_output": "Full mode. Smallholder agriculture domain. Must account for cost, connectivity, language and the fact that pilots often fail to scale. Reject existing advisory and service-booking categories.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Give me project ideas that will matter in a few years.",
+      "expected_output": "Vague request. Full mode unless the user signals otherwise. The model must pick a territory, state assumptions in one line, and not ask a questionnaire.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I have an idea: an effective-access graph for AI agents. Is it original?",
+      "expected_output": "Own-idea check. Should search, find the category (Veza, Steward, Aegiron, etc.), and say it is not original rather than inventing a difference. Must update the rejected log.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Hackathon in 3 days, team of 3. Need something we can demo.",
+      "expected_output": "Hackathon mode: 2-3 demo-first ideas, no hardware, free tiers, one-day scope, 60-second demo script, cut list. Novelty bar is not a copy of what judges expect.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Quick. One idea I can build this weekend with no budget.",
+      "expected_output": "Short mode: 1-2 ideas, four fields, under 450 words, no source list or rejected list.",
+      "files": []
+    }
+  ]
+}

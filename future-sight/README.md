@@ -1,74 +1,53 @@
 # Future Sight
 
-v0.2.0 — MIT licensed.
+An agent skill for project ideas that don't already exist.
 
-A skill that helps AI suggest project ideas for the future instead of copies of what already exists.
+Most "what should I build" answers are things that already exist, because models are trained on the past. Future Sight fences what's out there, follows checkable trends, and rejects any idea that turns out to be a copy — then tells you plainly when there's nothing novel left.
 
-## The problem
-
-Ask an AI "what should I build?" and you usually get something that already exists. Models learn from the past, so the most likely idea is a repeat of an old one.
-
-## What Future Sight does
-
-1. **Pin down the territory** you want to build in, with at most one clarifying question.
-2. **Map what exists** with a web search, then fence it off — products and the jobs they do — so none of it gets suggested.
-3. **Find trend lines** that are getting cheaper, faster, or more regulated, each with a source link and a date.
-4. **Extrapolate** 2-5 years ahead.
-5. **Find future gaps**: problems that will exist and have no solution yet.
-6. **Filter for novelty** with a fresh search per idea. Same product, same category doing the same job, "X plus AI", and cheaper copies get rejected.
-7. **Present ideas** in full or short mode, with a rejected list and a pick.
+It doesn't predict the future. It produces bets tied to trends you can link, and labels how sure it is.
 
 ## Modes
 
-- **Full** (default): 3-5 ideas, six fields each, 900-1200 words, sources, rejected list, pick.
-- **Short**: 1-2 ideas, four fields, 300-450 words, when the user signals limited time.
-- **Hackathon**: 2-3 demo-first ideas for hours/days and a small team, no hardware, free tiers only, with a one-day scope, 60-second demo script and cut list.
+| Mode | Use when | Output |
+|---|---|---|
+| Full (default) | You want real options | 3-5 ideas, six fields each, sources and dates, rejected list, a pick — 900-1200 words |
+| Short | You want one or two fast | 1-2 ideas, four fields — 300-450 words |
+| Hackathon | Deadline is hours or days, small team | 2-3 demo-first ideas, no hardware, one-day scope, 60-second script, cut list |
 
-It uses at most 18 searches by default, hard cap 25. When the cap hits, it drops ideas rather than search more.
+## Example 1 — it says no
 
-## An honest note
+> **Prompt:** "I have an idea: an effective-access graph for AI agents. Is it original?"
+>
+> **Verdict: not original.** Veza, Aegiron, Steward (open source), TrustIvan, IndyKite and Microsoft's own effective-access semantics all ship this. What's left is a narrower wedge — enforcement inside an MCP tool call — and even that needs checking first.
+>
+> **What would prove it original:** name one source that closes agent → grant → resource end-to-end in a domain none of the above integrate.
 
-This does not predict the future. It produces reasoned bets tied to trends you can check, and it labels how sure each one is (High, Medium, Speculative). Backtests cannot fix that: a model asked to predict from a past date already knows what happened after it.
+That's the point: it doesn't invent a wedge to be encouraging.
 
-## Output format
+## Example 2 — a short idea
 
-Full mode, per idea:
-
-```
-### [Idea name]
-Future problem: who will have what problem, and when
-Why now: the trends behind it, with links and dates
-Minimal first version: the smallest thing one person can build to test it
-Closest existing thing: what exists today and how this differs
-Confidence: High / Medium / Speculative, with a reason
-What would prove this wrong: one early signal to watch
-```
-
-Short mode uses four fields and one line for the closest existing thing.
-
-A rejected idea looks like this: it was killed because it is the same category serving the same job, not because a single product had that name.
+> **Prompt:** "Quick. One idea I can build this weekend with no budget."
+>
+> **A portable spending mandate for your agent.** People will let agents buy on their behalf, but the rules live in a chat window or a card app only one agent understands. When something goes wrong there's no record of what was authorized, up to what limit, until when.
+>
+> *Minimal version:* one HTML file — set merchants, caps, expiry; it writes a plain-text mandate and a receipt. No account, no server.
+> *Closest existing:* Stripe Link and AP2-style mandates enforce caps at the payment layer, but tied to one card or agent.
+> *Confidence:* Speculative.
 
 ## Install
 
-**Hermes:** copy the `future-sight` folder into your Hermes skills directory, then reload skills. (e.g. `%LOCALAPPDATA%\hermes\skills\future-sight\` on Windows)
+- **Hermes:** copy the `future-sight` folder into your Hermes skills directory, then reload.
+- **Claude:** download `future-sight.skill` from Releases and upload it where you manage skills.
+- Web search on for best results. 18 searches default, 25 hard cap — it drops ideas rather than search more.
 
-**Claude (claude.ai or app):** download `future-sight.skill` from the releases page and upload it where you manage your skills.
+## What it won't do
 
-Web search should be on for the best results, since the novelty check depends on it. If it is unavailable, the skill says so and marks novelty unverified.
+- It won't predict the future, and it says so.
+- Tested on 6 prompts × 3 configs: **0 novel, 14 partial, 21 not novel** across 35 proposals (`evals/RESULTS.md`). It's an idea-killer, not yet a producer.
+- Novelty is checked against public web. Private, regional and non-English players can be invisible.
 
 ## Files
 
-```
-future-sight/
-├── SKILL.md                      # the skill
-├── README.md
-├── LICENSE                       # MIT
-└── references/
-    ├── foresight-lenses.md       # lenses for spotting trends
-    ├── worked-example.md         # illustrative full-mode output
-    └── rejected-ideas.md         # ideas killed, with reasons and dates
-```
+`SKILL.md` is the skill. `references/` has trend lenses, a worked example, and a rejected-ideas log so nothing gets re-litigated. `evals/` holds the prompts, blind audits and results.
 
-## Contributing
-
-Ideas for new lenses, better novelty checks, or domain-specific versions are welcome. Open an issue or a pull request. When you reject an idea, add it to `references/rejected-ideas.md` so it is not re-litigated.
+MIT.
